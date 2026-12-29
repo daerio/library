@@ -1,0 +1,21 @@
+services:
+  library:
+    build: .
+    container_name: bokhyllan-library
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      DATA_DIR: /data
+      TRUST_PROXY: "true"
+      SESSION_TTL_DAYS: "30"
+      # Generate with: openssl rand -hex 32
+      SESSION_SECRET: "${SESSION_SECRET}"
+      # Optional: set an invite code to restrict new user registrations
+      REGISTRATION_CODE: "${REGISTRATION_CODE:-}"
+    volumes:
+      # Keep database and uploaded cover images OUTSIDE the git repo
+      - /var/lib/library:/data
